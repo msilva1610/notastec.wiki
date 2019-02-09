@@ -25,6 +25,11 @@ sudo apt-get update
 sudo apt-get install virtualbox-5.2
 virtualbox
 ```
+No ubuntu 18:
+```
+sudo apt-get install virtualbox
+```
+
 ### Tive o seguinte erro
 
 ```
