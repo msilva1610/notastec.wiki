@@ -33,3 +33,22 @@ systemctl poweroff
 or
 systemctl reboot
 ```
+Após habilitar o serviço ssh que ficará ouvindo na porta 22, é necessário configurar o virtualbox.
+
+Como a placa de rede está no modo NAT e não Bridge, teremos que fazer um redirecionamento de porta.
+
+Em Network, Advanced, Port forwarding, configurar:
+```
+name: ssh
+Protocol: tcp
+Host ip: 127.0.0.1
+Host port: 2222
+Guest ip: <em branco>
+Guest port: 22
+```
+Reiniciar o servidor.
+
+Na linha de comando, digitar:
+```
+ssh root@127.0.0.1
+```
