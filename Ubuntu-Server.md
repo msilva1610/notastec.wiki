@@ -78,3 +78,105 @@ Usar o utilitário de configuração para definir o timezone do sistema.
 ```
 dpkg-reconfigure tzdata
 ```
+## Reconfiguração do repositório de pacotes do ubuntu
+
+Ir para o diretório de cache do repositório.
+
+```
+cd /var/cache/apt/archives
+```
+Depois é possível ver a instalação completa do pacote, com o comando:
+```
+dpkg -c vim-runtime_2%3a7.4.1689-3ubuntu1.2_all.deb 
+
+```
+Para ver o status
+```
+dpkg -s wget
+```
+
+Para ver a descrição do pacote
+
+```
+dpkg -l wget
+```
+Para ver a ocupação do disco:
+```
+df -hT
+```
+
+Para limpar o cache de pacotes
+```
+apt-get clean
+```
+
+Para ver o status de um pacote
+
+```
+dpkg -s unzip
+```
+
+Resultados:
+
+```
+root@firewall:/var/cache/apt/archives# dpkg -s unzip
+Package: unzip
+Status: install ok installed
+Priority: optional
+Section: utils
+Installed-Size: 542
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: i386
+Multi-Arch: foreign
+Version: 6.0-20ubuntu1
+Depends: libbz2-1.0, libc6 (>= 2.4)
+Suggests: zip
+Description: De-archiver for .zip files
+ InfoZIP's unzip program. With the exception of multi-volume archives
+ (ie, .ZIP files that are split across several disks using PKZIP's /& option),
+ this can handle any file produced either by PKZIP, or the corresponding
+ InfoZIP zip program.
+ .
+ This version supports encryption.
+Homepage: http://www.info-zip.org/UnZip.html
+Original-Maintainer: Santiago Vila <sanvila@debian.org>
+```
+
+Remover o pacte e avaliar o status
+```
+apt-get remove unzip
+dpkg -s unzip
+```
+
+Resultado:
+
+```
+root@firewall:/var/cache/apt/archives# dpkg -s unzip
+Package: unzip
+Status: deinstall ok config-files
+Priority: optional
+Section: utils
+Installed-Size: 542
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: i386
+Multi-Arch: foreign
+Version: 6.0-20ubuntu1
+Config-Version: 6.0-20ubuntu1
+Depends: libbz2-1.0, libc6 (>= 2.4)
+Suggests: zip
+Description: De-archiver for .zip files
+ InfoZIP's unzip program. With the exception of multi-volume archives
+ (ie, .ZIP files that are split across several disks using PKZIP's /& option),
+ this can handle any file produced either by PKZIP, or the corresponding
+ InfoZIP zip program.
+ .
+ This version supports encryption.
+Homepage: http://www.info-zip.org/UnZip.html
+Original-Maintainer: Santiago Vila <sanvila@debian.org>
+```
+
+Para remover completamente os pacotes:
+
+```
+apt-get purge unzip
+```
