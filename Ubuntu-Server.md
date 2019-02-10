@@ -52,3 +52,29 @@ Na linha de comando, digitar:
 ```
 ssh root@127.0.0.1
 ```
+### Configurando o time zone
+
+Comandos para ver o formato de data do sistema
+
+```
+data
+```
+
+Resultado:
+```
+Dom Fev 10 11:11:36 -02 2019
+```
+Ver variável que controla o formato:
+```
+env | grep LANG
+```
+Resultado:
+```
+LANG=en_US.UTF-8
+LANGUAGE=en_US:en
+```
+
+Usar o utilitário de configuração para definir o timezone do sistema.
+```
+dpkg-reconfigure tzdata
+```
