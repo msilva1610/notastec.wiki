@@ -126,7 +126,35 @@ lo        Link encap:Local Loopback
           RX bytes:11840 (11.8 KB)  TX bytes:11840 (11.8 KB)
 
 ```
+Verificando no arquivo de kernel do server
 
+```
+root@firewall:~# cat /proc/net/bonding/bond0 
+Ethernet Channel Bonding Driver: v3.7.1 (April 27, 2011)
+
+Bonding Mode: load balancing (round-robin)
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+
+Slave Interface: enp0s9
+MII Status: up
+Speed: 1000 Mbps
+Duplex: full
+Link Failure Count: 0
+Permanent HW addr: 08:00:27:cc:7f:94
+Slave queue ID: 0
+
+Slave Interface: enp0s8
+MII Status: up
+Speed: 1000 Mbps
+Duplex: full
+Link Failure Count: 0
+Permanent HW addr: 08:00:27:cc:a3:42
+Slave queue ID: 0
+
+```
 
 
 
